@@ -41,7 +41,11 @@ main() {
   node "$tool/screenshots.mjs" -c 4 --timeout 90000 --page-timeout 240000 --idle-timeout 20000 --allow-private-networks \
     --flat "$@" -o "$out" </dev/null || code=$?
   [ -f "$out/summary.json" ] || exit "$code"
-  echo "==> In unkernel, open the pictures with the arrow by the clock > Servers > Open"
+  # unkernel's own xdg-open offers to show the page. It waits for the answer, so it goes in the background.
+  if [ -x /run/kw/bin/xdg-open ]; then
+    echo "==> Choose Open to see the pictures. To see them again: the arrow by the clock > Servers > Open"
+    (sleep 2; exec /run/kw/bin/xdg-open http://localhost:8000/) </dev/null >/dev/null 2>&1 &
+  fi
   node "$tool/gallery.mjs" "$out" --serve 8000
 }
 

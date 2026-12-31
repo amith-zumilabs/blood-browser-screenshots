@@ -19,8 +19,8 @@ into its terminal and press Enter:
 curl -fsSL https://raw.githubusercontent.com/amith-zumilabs/blood-browser-screenshots/HEAD/try-online.sh | bash
 ```
 
-It sets itself up in about half a minute, captures five public pages, and makes a gallery of them. To see it, click the arrow
-by the clock, then **Servers**, then **Open**.
+It sets itself up in about half a minute, captures five public pages, and makes a gallery of them. When a box asks to
+show port 8000, choose **Open** to see it. To open it again later, click the arrow by the clock, then **Servers**, then **Open**.
 
 To capture your own pages, press Ctrl-C to stop the gallery, then add any of the options below:
 
