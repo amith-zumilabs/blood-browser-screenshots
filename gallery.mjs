@@ -34,26 +34,53 @@ async function build(folder) {
       files.add(picture);
       if (hasSmall) files.add(small);
       const notes = result.notes?.length ? `<br><em>${escape(result.notes.join(', '))}</em>` : '';
-      cards.push(`<li><a href="${link(picture)}"><img src="${link(hasSmall ? small : picture)}" alt="" loading="lazy"></a><p>${about}<br>${name}${notes}</p></li>`);
+      cards.push(`<li><a href="${link(picture)}"><img src="${link(hasSmall ? small : picture)}" alt="${escape(`Open the picture of ${result.url} ${result.viewport ?? ''}`)}" loading="lazy"></a><p>${about}<br>${name}${notes}</p></li>`);
     }
   }
   const { ok, failed } = summary.pageLoads;
   const html = `<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Screenshots</title>
 <style>
-  :root { color-scheme: light dark; }
+  :root { color-scheme: light dark; background: Canvas; color: CanvasText; }
   body { font: 15px/1.5 system-ui, sans-serif; max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
   ul { list-style: none; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
   li { border: 1px solid #8885; border-radius: 6px; overflow: hidden; }
   li.failed { border-color: #c33; }
   img { display: block; width: 100%; height: 200px; object-fit: cover; object-position: top; background: #fff; }
   p { margin: .75rem; overflow-wrap: anywhere; }
+  dialog { box-sizing: border-box; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: Canvas; color: CanvasText; }
+  dialog header { position: sticky; top: 0; display: flex; align-items: center; gap: 1rem; padding: .6rem 1rem; background: Canvas; border-bottom: 1px solid #8885; }
+  dialog button { flex: none; font: inherit; font-weight: 600; padding: .4rem .9rem; cursor: pointer; }
+  dialog header span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  dialog img { width: auto; max-width: 100%; height: auto; margin: 0 auto; }
 </style>
 <h1>Screenshots</h1>
 <p>${ok} captured, ${failed} failed, in ${seconds(summary.elapsedMs)} with ${summary.browsers} browser${summary.browsers === 1 ? '' : 's'}. ${size(summary.bytes)} in all.</p>
 <ul>
 ${cards.join('\n')}
 </ul>
+<dialog aria-label="Picture"><header><button type="button">← Back to gallery</button><span></span></header><img alt=""></dialog>
+<script>
+  // Opens pictures inside the page, as some previews have no Back button of their own.
+  const viewer = document.querySelector('dialog');
+  const full = viewer.querySelector('img');
+  document.querySelector('ul').addEventListener('click', (event) => {
+    const link = event.target.closest('a');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return; // Those open a new tab or window
+    event.preventDefault();
+    full.src = link.href;
+    full.alt = viewer.querySelector('span').textContent = link.parentElement.querySelector('span').textContent;
+    viewer.showModal();
+    viewer.scrollTop = 0;
+    history.pushState({ picture: true }, ''); // So that the browser's Back button closes it too
+  });
+  viewer.querySelector('button').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('close', () => {
+    full.removeAttribute('src');
+    if (history.state?.picture) history.back();
+  });
+  addEventListener('popstate', () => viewer.close());
+</script>
 </html>
 `;
   await writeFile(path.join(folder, 'index.html'), html);
