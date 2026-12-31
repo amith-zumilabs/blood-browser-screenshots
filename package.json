@@ -1,0 +1,24 @@
+{
+  "name": "blood-browser-screenshots",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Screenshot every page of a website, sitemap or URL list with parallel Blood Browser processes",
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node screenshots.mjs",
+    "screenshots": "node screenshots.mjs"
+  },
+  "dependencies": {
+    "@context-dot-dev/blood-browser": "^0.1.12",
+    "playwright-core": "^1.66.1"
+  },
+  "license": "MIT",
+  "author": "ZumiLabs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amith-zumilabs/blood-browser-screenshots.git"
+  }
+}

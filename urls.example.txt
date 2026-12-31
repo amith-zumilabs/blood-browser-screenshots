@@ -1,0 +1,4 @@
+# One URL per line. https:// is assumed when the scheme is missing.
+https://example.com/
+bloodbrowser.context.dev
+https://bloodbrowser.context.dev/docs/install
