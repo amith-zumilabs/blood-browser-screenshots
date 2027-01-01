@@ -12,25 +12,36 @@ not part of the Blood Browser project.
 
 ## Try it without installing anything
 
-[unkernel](https://unkernel.dev) runs a small Linux machine inside your web browser. Open it in a recent desktop Chrome or Edge, paste this
-into its terminal and press Enter:
+One command sets everything up, captures the pages you list and shows them in a gallery:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/amith-zumilabs/blood-browser-screenshots/HEAD/try-online.sh | bash
+curl -fsSL https://raw.githubusercontent.com/amith-zumilabs/blood-browser-screenshots/HEAD/try-online.sh | bash -s -- "https://example.com/" "https://example.org/"
 ```
 
-It sets itself up in about half a minute, captures five public pages, and makes a gallery of them. When a box asks to
-show port 8000, choose **Open** to see it. To open it again later, click the arrow by the clock, then **Servers**, then **Open**.
+Put your own addresses at the end, in quotes. With none, it captures five public pages. You can run it in:
 
-To capture your own pages, press Ctrl-C to stop the gallery, then add any of the options below:
+| Where | What you need | Good to know |
+| --- | --- | --- |
+| [GitHub Codespaces](https://github.com/codespaces) | A GitHub account | A Linux machine in the cloud, with a free monthly allowance. Stop it when you finish |
+| [unkernel](https://unkernel.dev) | A recent desktop Chrome or Edge | A small Linux machine inside your browser tab. Many times slower: roughly 10 to 50 seconds a page |
+| Your own Apple silicon Mac or Linux computer | Node.js 20.12 or later | The fastest, and the only one that reaches sites on your own computer or network |
+
+Any of the options below can follow the addresses:
 
 ```bash
-bash ~/website-screenshots/try-online.sh https://example.com/ --pages
+# The first 20 pages of a site, rather than single pages
+curl -fsSL https://raw.githubusercontent.com/amith-zumilabs/blood-browser-screenshots/HEAD/try-online.sh | bash -s -- --site example.com -l 20
+
+# Two pages at desktop and phone size
+curl -fsSL https://raw.githubusercontent.com/amith-zumilabs/blood-browser-screenshots/HEAD/try-online.sh | bash -s -- "https://example.com/" "https://example.org/" -v 1280x720,390x844
 ```
 
-It is a demonstration: expect roughly 10 to 50 seconds a page, many times slower than running it directly. unkernel is a separate project.
-Your connections go through its server, which can see which sites you visit, so don't use it for private sites or logins. It can't
-reach sites on your own computer or network.
+The pictures go in `shots` in your home folder and the tool in `website-screenshots`. Press Ctrl-C to stop the gallery. In
+Codespaces and unkernel, save the pictures you want before you delete the machine or close the tab.
+
+In unkernel, choose **Open** when a box asks to show a port. To open the gallery again later, click the arrow by the clock, then
+**Servers**, then **Open**. unkernel is a separate project, and your connections go through its server, which can see which sites you
+visit. Don't use either online service for logins, and only capture sites you are allowed to.
 
 ## Install
 
@@ -77,7 +88,7 @@ Allow at least 4 GB of memory for the default four browsers, and about 1 MB of d
 
    It is saved in `screenshots/example.com/`.
 
-On a Linux server without a desktop, also install some fonts, or text will be missing or look wrong. On Debian and Ubuntu:
+On a Linux server without a desktop, also install some fonts, or emoji will be missing and some text will look wrong. On Debian and Ubuntu:
 
 ```bash
 sudo apt-get install ca-certificates fonts-liberation fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji

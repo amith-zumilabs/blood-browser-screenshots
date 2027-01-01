@@ -110,7 +110,9 @@ Plain JavaScript modules with no build step.
 - `guide.mjs`: the questions for people. It only builds a `screenshots.mjs` command
 - `overlays.mjs`: cookie banners and sticky elements; `animation.mjs`: pausing animation
 - `network.mjs`: telling private addresses from public ones
-- `gallery.mjs`: a web page of the pictures in a folder; `try-online.sh`: sets up and runs the tool inside unkernel.dev
+- `gallery.mjs`: a web page of the pictures in a folder; `try-online.sh`: sets up and runs
+  the tool in one command, in GitHub Codespaces, unkernel.dev or on a Mac or Linux computer. Addresses are single pages there unless
+  `--site`, `-l`, `--filter`, `--exclude` or a list is given
 - `audit.mjs`: page checks; `sidecar.mjs`: metadata files and thumbnails
 
 Keep it free of code for particular sites: add a general option instead. When you add or change an option, update
