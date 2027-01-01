@@ -12,7 +12,8 @@ not part of the Blood Browser project.
 
 ## Try it without installing anything
 
-One command sets everything up, captures the pages you list and shows them in a gallery:
+One command sets everything up, captures the pages you list and shows them in a gallery. Run it in an online sandbox and you can see
+what the tool does without letting it near your own files. That is for trying it out: for many pages or regular use, [install it](#install).
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/amith-zumilabs/blood-browser-screenshots/HEAD/try-online.sh | bash -s -- "https://example.com/" "https://example.org/"
